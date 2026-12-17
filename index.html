@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSZDQ7VJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Water Intake Calculator — How Much Water to Drink a Day (oz, ml, L)</title>
+  <meta
+    name="description"
+    content="Free daily water intake calculator by weight, exercise, climate, creatine, and weight loss goals. Instantly see how much water to drink a day in oz, ml, liters, cups, and get a personalized drinking schedule."
+  />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="sRBEbRrLzOSrAj3LyqigFEQC-cCUxZDQ7TrqUNvcSvA" />
+  <meta name="msvalidate.01" content="652A858A38AE77A6436815FC34D05F27" />
+  <link rel="canonical" href="https://daily-water-calc.annegaoyan.workers.dev/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Daily Water Intake Calculator — How Much Water to Drink a Day" />
+  <meta
+    property="og:description"
+    content="Calculate your exact daily water needs in ounces, milliliters, cups, and bottles, plus a custom hourly hydration schedule."
+  />
+  <meta property="og:url" content="https://daily-water-calc.annegaoyan.workers.dev/" />
+
+  <!-- Inline SVG Water Drop Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230284c7' d='M32 6C20 22 12 32 12 42a20 20 0 0 0 40 0C52 32 44 22 32 6z'/%3E%3Cpath fill='%23bae6fd' opacity='.75' d='M24 41c0 5 3 9 7 10-6 0-11-5-11-11 0-4 2-8 5-13-1 5-1 10-1 14z'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Structured Data: WebApplication & FAQPage -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "HydroCalc Daily Water Intake Calculator",
+          "url": "https://daily-water-calc.annegaoyan.workers.dev/",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Calculate how much water to drink a day based on body weight, exercise duration, climate, creatine supplementation, weight loss, pregnancy, or breastfeeding."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How much water should I drink a day based on my weight?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A widely used baseline rule of thumb is about 0.5 US fluid ounces per pound of body weight (roughly 33 ml per kilogram). For example, a 160 lb (72.5 kg) adult starts around 80 oz (2.4 L) per day before adding extra water for exercise or hot weather."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much extra water should I drink when taking creatine?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Creatine draws water into muscle cells. Many active adults add an extra 16 to 24 oz (about 500 to 700 ml) of water per day on top of their baseline and workout hydration needs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does drinking more water help with weight loss?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Staying well hydrated can support weight management by helping curb mistaken thirst cues, replacing sugary drinks, and supporting workout performance. Adding about 16 oz (500 ml) spaced before meals is a common practical target."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do coffee, tea, and food count toward daily water intake?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Roughly 20% of total fluid intake typically comes from water-rich foods like fruits and vegetables, and non-alcoholic beverages such as tea or moderate coffee also contribute to hydration. This calculator estimates the drinking water portion."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "When should I stop drinking water before bed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Finishing your last full glass about 1.5 hours before bedtime helps you hit your daily hydration goal while reducing nighttime bathroom trips."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="HydroCalc Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <path
+              d="M12 2.5C7.6 8.3 5 12 5 15.5a7 7 0 0 0 14 0C19 12 16.4 8.3 12 2.5Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        <span class="brand-name">HydroCalc</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#calculator">Calculator</a>
+        <a href="#chart">Quick Chart</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Free Hydration Tool · US &amp; Metric</p>
+        <h1>How Much Water to Drink a Day Calculator</h1>
+        <p class="hero-subtitle">
+          Calculate your personalized daily water intake by weight, exercise, climate, and fitness goals—plus get a practical drinking schedule in seconds.
+        </p>
+      </div>
+    </section>
+
+    <section id="calculator" class="calculator-section">
+      <div class="container">
+        <div class="calc-grid">
+          <!-- LEFT: INPUT PANEL -->
+          <div class="card input-card">
+            <div class="card-header">
+              <h2>1. Your Details</h2>
+              <div class="unit-toggle" role="group" aria-label="Measurement Units">
+                <button type="button" class="unit-btn active" data-unit="us" aria-pressed="true">
+                  US (lbs / oz)
+                </button>
+                <button type="button" class="unit-btn" data-unit="metric" aria-pressed="false">
+                  Metric (kg / L)
+                </button>
+              </div>
+            </div>
+
+            <!-- Weight -->
+            <div class="field-group">
+              <div class="label-row">
+                <label for="weight-input">Body Weight</label>
+                <span class="unit-hint" id="weight-range-hint">55 – 550 lbs</span>
+              </div>
+              <div class="number-input-wrap">
+                <input
+                  type="number"
+                  id="weight-input"
+                  inputmode="decimal"
+                  min="55"
+                  max="550"
+                  step="1"
+                  value="155"
+                  aria-describedby="weight-error"
+                />
+                <span class="input-suffix" id="weight-unit-label">lbs</span>
+              </div>
+              <input
+                type="range"
+                id="weight-slider"
+                min="55"
+                max="350"
+                step="1"
+                value="155"
+                aria-label="Body weight slider"
+              />
+              <p class="field-error" id="weight-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <!-- Exercise -->
+            <div class="field-group">
+              <div class="label-row">
+                <label for="exercise-input">Daily Exercise</label>
+                <span class="unit-hint" id="exercise-bonus-hint">+12 oz / 30 min</span>
+              </div>
+              <div class="pill-group" role="group" aria-label="Daily exercise presets">
+                <button type="button" class="pill-btn" data-exercise="0">0 min</button>
+                <button type="button" class="pill-btn active" data-exercise="30">30 min</button>
+                <button type="button" class="pill-btn" data-exercise="60">60 min</button>
+                <button type="button" class="pill-btn" data-exercise="90">90 min</button>
+                <button type="button" class="pill-btn" data-exercise="120">120+ min</button>
+              </div>
+              <div class="number-input-wrap compact-input">
+                <input
+                  type="number"
+                  id="exercise-input"
+                  inputmode="numeric"
+                  min="0"
+                  max="300"
+                  step="5"
+                  value="30"
+                  aria-describedby="exercise-error"
+                />
+                <span class="input-suffix">min / day</span>
+              </div>
+              <p class="field-error" id="exercise-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <!-- Lifestyle & Goal Boosters -->
+            <div class="field-group">
+              <span class="field-title">Lifestyle &amp; Goal Adjustments (Optional)</span>
+              <div class="toggle-grid">
+                <label class="check-card">
+                  <input type="checkbox" id="opt-climate" />
+                  <span class="check-content">
+                    <span class="check-title">Hot or Dry Climate</span>
+                    <span class="check-meta" data-boost-key="climate">+16 oz (+470 ml)</span>
+                  </span>
+                </label>
+
+                <label class="check-card">
+                  <input type="checkbox" id="opt-creatine" />
+                  <span class="check-content">
+                    <span class="check-title">Creatine / Weight Loss</span>
+                    <span class="check-meta" data-boost-key="creatine">+16 oz (+470 ml)</span>
+                  </span>
+                </label>
+
+                <label class="check-card">
+                  <input type="checkbox" id="opt-pregnant" />
+                  <span class="check-content">
+                    <span class="check-title">Pregnant</span>
+                    <span class="check-meta" data-boost-key="pregnant">+10 oz (+300 ml)</span>
+                  </span>
+                </label>
+
+                <label class="check-card">
+                  <input type="checkbox" id="opt-breastfeeding" />
+                  <span class="check-content">
+                    <span class="check-title">Breastfeeding</span>
+                    <span class="check-meta" data-boost-key="breastfeeding">+24 oz (+710 ml)</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Wake & Sleep Schedule -->
+            <div class="field-group">
+              <div class="label-row">
+                <span class="field-title">Daily Schedule (for Hydration Plan)</span>
+              </div>
+              <div class="time-row">
+                <div class="time-field">
+                  <label for="wake-time">Wake up</label>
+                  <input type="time" id="wake-time" value="07:00" />
+                </div>
+                <div class="time-field">
+                  <label for="sleep-time">Bedtime</label>
+                  <input type="time" id="sleep-time" value="22:30" />
+                </div>
+              </div>
+              <p class="helper-note">Your last scheduled glass ends ~1.5 hours before bed to protect sleep.</p>
+            </div>
+          </div>
+
+          <!-- RIGHT: LIVE RESULT PANEL -->
+          <div class="card result-card" aria-live="polite">
+            <div class="result-hero">
+              <span class="result-label">Recommended Daily Water Intake</span>
+              <div class="result-primary" id="result-primary">90 oz</div>
+              <div class="result-secondary" id="result-secondary">2.65 L · 2,650 ml per day</div>
+            </div>
+
+            <!-- Container Equivalents -->
+            <div class="equivalents-grid">
+              <div class="equiv-box">
+                <span class="equiv-value" id="equiv-cups">11.2</span>
+                <span class="equiv-label">Cups (8 oz / 240 ml)</span>
+              </div>
+              <div class="equiv-box">
+                <span class="equiv-value" id="equiv-bottles-32">2.8</span>
+                <span class="equiv-label">32 oz Bottles (~1 L)</span>
+              </div>
+              <div class="equiv-box">
+                <span class="equiv-value" id="equiv-bottles-500">5.3</span>
+                <span class="equiv-label">500 ml Bottles (16.9 oz)</span>
+              </div>
+            </div>
+
+            <!-- Breakdown -->
+            <div class="breakdown-box">
+              <h3>How Your Total Was Calculated</h3>
+              <ul class="breakdown-list" id="breakdown-list"></ul>
+            </div>
+
+            <!-- Daily Drinking Schedule -->
+            <div class="schedule-box">
+              <div class="schedule-header">
+                <div>
+                  <h3>Your Suggested Hydration Schedule</h3>
+                  <p class="schedule-sub" id="schedule-summary">7 steady servings · ~13 oz each</p>
+                </div>
+                <button type="button" class="copy-btn" id="copy-plan-btn">
+                  Copy Plan
+                </button>
+              </div>
+              <ol class="schedule-list" id="schedule-list"></ol>
+            </div>
+
+            <p class="disclaimer-inline">
+              <strong>Note:</strong> For general wellness estimation only, not medical advice. Consult a healthcare professional if you have kidney, heart, or fluid-restriction conditions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="content-section">
+      <div class="container narrow">
+        <h2>How This Water Intake Calculator Works</h2>
+        <p>
+          Rather than relying on the outdated one-size-fits-all "8 glasses a day" rule, this tool uses a transparent body-weight baseline adjusted for your actual sweat loss and lifestyle:
+        </p>
+        <div class="formula-grid">
+          <div class="formula-item">
+            <h3>1. Weight Baseline</h3>
+            <p>Starts at <strong>0.5 fl oz per lb</strong> of body weight (about <strong>33 ml per kg</strong>) for everyday fluid needs.</p>
+          </div>
+          <div class="formula-item">
+            <h3>2. Exercise Sweat Loss</h3>
+            <p>Adds <strong>12 fl oz (~355 ml)</strong> for every <strong>30 minutes</strong> of daily workout time.</p>
+          </div>
+          <div class="formula-item">
+            <h3>3. Environment &amp; Goals</h3>
+            <p>Optionally adds extra water for hot/dry climates, creatine or weight-loss routines, pregnancy, or breastfeeding.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK REFERENCE CHART -->
+    <section id="chart" class="content-section alt-bg">
+      <div class="container narrow">
+        <h2>Daily Water Intake by Weight — Quick Reference Chart</h2>
+        <p class="section-lead">
+          Baseline drinking water targets (before adding exercise or hot weather). Both US (lbs / oz) and Metric (kg / L) values are shown side by side.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Weight (lbs)</th>
+                <th>Weight (kg)</th>
+                <th>Baseline (oz / day)</th>
+                <th>Baseline (L / day)</th>
+                <th>8 oz Cups</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>110 lbs</td><td>50 kg</td><td>55 oz</td><td>1.6 L</td><td>~7 cups</td></tr>
+              <tr><td>130 lbs</td><td>59 kg</td><td>65 oz</td><td>1.9 L</td><td>~8 cups</td></tr>
+              <tr><td>150 lbs</td><td>68 kg</td><td>75 oz</td><td>2.2 L</td><td>~9.5 cups</td></tr>
+              <tr><td>170 lbs</td><td>77 kg</td><td>85 oz</td><td>2.5 L</td><td>~10.5 cups</td></tr>
+              <tr><td>190 lbs</td><td>86 kg</td><td>95 oz</td><td>2.8 L</td><td>~12 cups</td></tr>
+              <tr><td>210 lbs</td><td>95 kg</td><td>105 oz</td><td>3.1 L</td><td>~13 cups</td></tr>
+              <tr><td>230 lbs</td><td>104 kg</td><td>115 oz</td><td>3.4 L</td><td>~14.5 cups</td></tr>
+              <tr><td>250 lbs</td><td>113 kg</td><td>125 oz</td><td>3.7 L</td><td>~15.5 cups</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="content-section">
+      <div class="container narrow">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>How much water should I drink a day based on my weight?</summary>
+            <p>
+              A common practical baseline is <strong>0.5 fluid ounces per pound of body weight</strong> (roughly 33 ml per kilogram). If you weigh 160 lbs (72.5 kg), that starts at 80 oz (2.4 L) per day, plus extra fluid when you exercise or spend time in warm, dry air.
+            </p>
+          </details>
+          <details>
+            <summary>How much extra water should I drink when taking creatine?</summary>
+            <p>
+              Creatine pulls water into your muscle cells, which can increase thirst. Many lifters add an extra <strong>16 to 24 oz (500–700 ml)</strong> daily on top of their normal weight and workout target. Toggle <em>Creatine / Weight Loss</em> above to include it automatically.
+            </p>
+          </details>
+          <details>
+            <summary>Does drinking more water help with weight loss?</summary>
+            <p>
+              Water is not a magic fat burner, but staying hydrated helps prevent mistaking thirst for hunger, replaces high-calorie drinks, and keeps workouts strong. Drinking a glass 20–30 minutes before meals is an easy habit to start.
+            </p>
+          </details>
+          <details>
+            <summary>Do coffee, tea, and water-rich foods count?</summary>
+            <p>
+              Yes—roughly 20% of total hydration comes from foods like fruit, vegetables, and soup, and moderate coffee or tea also contributes fluid. Listening to thirst and checking for pale-yellow urine is a helpful real-world check alongside this estimate.
+            </p>
+          </details>
+          <details>
+            <summary>Can you drink too much water?</summary>
+            <p>
+              Yes. Drinking extreme volumes of plain water in a very short window without electrolytes can dilute blood sodium (hyponatremia). Spread your intake steadily across the day—like in the schedule above—instead of chugging large amounts all at once.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">HydroCalc — Free Daily Water Intake Calculator</p>
+        <p class="footer-disclaimer">
+          Disclaimer: All calculations are general wellness estimates for healthy adults and do not constitute medical advice.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="#faq">About &amp; Formula</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
